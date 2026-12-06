@@ -15,10 +15,10 @@ jobs:
 
         steps:
             - name: Set up Git repository
-              uses: actions/checkout@v3
+              uses: actions/checkout@v7
 
             - name: Install the Nix package manager
-              uses: cachix/install-nix-action@v20
+              uses: cachix/install-nix-action@v32
 
             - id: set-matrix
               run: |
@@ -36,10 +36,10 @@ jobs:
 
         steps:
             - name: Set up Git repository
-              uses: actions/checkout@v3
+              uses: actions/checkout@v7
 
             - name: Install Nix
-              uses: cachix/install-nix-action@v20
+              uses: cachix/install-nix-action@v32
 
             - name: Build ${{ matrix.packages }}.pdf
               run: |
@@ -48,7 +48,7 @@ jobs:
                   cp -ar ./result/* out/
 
             - name: Upload build assets (${{ matrix.packages }}.pdf)
-              uses: actions/upload-artifact@v2
+              uses: actions/upload-artifact@v7
               with:
                   name: ctfp
                   path: out/*
